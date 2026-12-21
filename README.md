@@ -2,6 +2,8 @@
 
 **Practise frontend interviews out loud, with real follow-up questions.** It asks one question at a time and digs into vague answers the way a senior panel would. At the end you get a scored report covering clarity, depth and evidence.
 
+**Live demo: [megh-mock-interviewer.vercel.app](https://megh-mock-interviewer.vercel.app)**
+
 ![Interview screen](docs/interview.png)
 
 ## What it does

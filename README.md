@@ -24,7 +24,7 @@
 | Turn control | The model starts every reply with `<question/>`, `<followup/>` or `<end/>`. The client hides partial tags while text streams in, and enforces the chosen number of questions. |
 | Report | `generateObject` with a Zod schema, so the UI renders typed, validated JSON |
 | Voice | `SpeechRecognition` with interim results (it restarts after pauses) and `speechSynthesis` |
-| Models | Vercel AI Gateway (default `anthropic/claude-haiku-5.5`) or Google Gemini directly (`gemini-2.5-flash`). Set `AI_MODEL` to change the model. |
+| Models | Vercel AI Gateway (default `anthropic/claude-haiku-5.5`) or Google Gemini directly (`gemini-3.5-flash-lite`). Set `AI_MODEL` to change the model. |
 | Safety | Zod validation on every request, input size limits, output token caps and a per-IP rate limit |
 | Offline demo mode | If the AI can't be reached, a built-in question bank with rule-based follow-ups keeps the whole flow working |
 

@@ -38,7 +38,7 @@ export function rateLimited(req: Request, max = 40, windowMs = 10 * 60_000): boo
 // - GOOGLE_GENERATIVE_AI_API_KEY set → Google Gemini directly (free tier available from Google AI Studio).
 // - otherwise → Vercel AI Gateway (authenticates automatically on Vercel; AI_GATEWAY_API_KEY locally).
 export const MODEL: LanguageModel = process.env.GOOGLE_GENERATIVE_AI_API_KEY
-  ? google(process.env.AI_MODEL || 'gemini-2.5-flash')
+  ? google(process.env.AI_MODEL || 'gemini-3.5-flash-lite')
   : process.env.AI_MODEL || 'anthropic/claude-haiku-5.5';
 
 export const json = (body: unknown, status = 200) =>

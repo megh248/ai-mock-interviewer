@@ -1,3 +1,5 @@
+import { google } from '@ai-sdk/google';
+import type { LanguageModel } from 'ai';
 import { z } from 'zod';
 import { FOCUS_AREAS, LEVELS, LIMITS } from './types.ts';
 
@@ -32,7 +34,12 @@ export function rateLimited(req: Request, max = 40, windowMs = 10 * 60_000): boo
   return recent.length > max;
 }
 
-export const MODEL = process.env.AI_MODEL || 'anthropic/claude-haiku-5.5';
+// Model selection:
+// - GOOGLE_GENERATIVE_AI_API_KEY set → Google Gemini directly (free tier available from Google AI Studio).
+// - otherwise → Vercel AI Gateway (authenticates automatically on Vercel; AI_GATEWAY_API_KEY locally).
+export const MODEL: LanguageModel = process.env.GOOGLE_GENERATIVE_AI_API_KEY
+  ? google(process.env.AI_MODEL || 'gemini-2.5-flash')
+  : process.env.AI_MODEL || 'anthropic/claude-haiku-5.5';
 
 export const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });

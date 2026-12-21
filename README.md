@@ -22,7 +22,7 @@
 | Turn control | The model starts every reply with `<question/>`, `<followup/>` or `<end/>`. The client hides partial tags while text streams in, and enforces the chosen number of questions. |
 | Report | `generateObject` with a Zod schema, so the UI renders typed, validated JSON |
 | Voice | `SpeechRecognition` with interim results (it restarts after pauses) and `speechSynthesis` |
-| Models | Through the Vercel AI Gateway (default `anthropic/claude-haiku-5.5`; set `AI_MODEL` to change it) |
+| Models | Vercel AI Gateway (default `anthropic/claude-haiku-5.5`) or Google Gemini directly (`gemini-2.5-flash`). Set `AI_MODEL` to change the model. |
 | Safety | Zod validation on every request, input size limits, output token caps and a per-IP rate limit |
 | Offline demo mode | If the AI can't be reached, a built-in question bank with rule-based follow-ups keeps the whole flow working |
 
@@ -43,7 +43,14 @@ npm run dev          # http://localhost:3000 (demo mode without a key)
 npm test             # unit tests for tag parsing and the demo flow
 ```
 
-To use real AI locally, copy `.env.example` to `.env.local` and add an `AI_GATEWAY_API_KEY`. On Vercel, the AI Gateway authenticates automatically, so you don't need a key.
+### Connecting a model
+
+Without a model connection, the app runs in offline demo mode. To connect one, pick one of these:
+
+1. **Vercel AI Gateway** (default). On Vercel it authenticates automatically once AI Gateway is enabled for the account. Locally, set `AI_GATEWAY_API_KEY`.
+2. **Google Gemini** (free tier). Set `GOOGLE_GENERATIVE_AI_API_KEY` to a key from [Google AI Studio](https://aistudio.google.com/apikey).
+
+See `.env.example`.
 
 ## Why I built it
 

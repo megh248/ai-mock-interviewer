@@ -71,7 +71,7 @@ export function demoNextTurn(c: InterviewConfig, turns: Turn[]): string {
 export function demoReport(turns: Turn[]): Report {
   const groups: { question: string; answers: string[] }[] = [];
   for (const t of turns) {
-    if (t.role === 'interviewer' && t.kind === 'question') groups.push({ question: t.text, answers: [] });
+    if (t.role === 'interviewer' && t.kind === 'question') groups.push({ question: t.text.replace(/^(Thanks for joining\. Let's start\.|Got it\.)\s*/, ''), answers: [] });
     else if (t.role === 'candidate' && groups.length) groups[groups.length - 1].answers.push(t.text);
   }
   const questions = groups.map((g) => {
@@ -91,7 +91,7 @@ export function demoReport(turns: Turn[]): Report {
         ...(hasTradeoff ? [] : ['Name the trade-off of your approach and when you would choose differently.']),
         'Open with a one-sentence answer, then explain.',
       ].slice(0, 3),
-      strongAnswer: 'Demo mode can’t write model answers. Deploy with the AI Gateway enabled for full feedback.',
+      strongAnswer: 'Model answers need the AI, which wasn’t reachable for this session. Try again later for full feedback.',
     };
   });
   const avg = questions.length

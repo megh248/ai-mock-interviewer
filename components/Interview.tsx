@@ -139,20 +139,34 @@ export default function Interview({ config, demo, setDemo, onFinish }: Props) {
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
       <section className="min-w-0">
-        <div className="mb-4 flex items-center justify-between text-sm text-muted">
-          <span>
-            Question <strong className="text-ink">{Math.max(asked, 1)}</strong> of {config.questionCount}
-            {lastInterviewer?.kind === 'followup' && <span className="ml-2 rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">follow-up</span>}
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
+          <span className="flex items-center gap-2">
+            <span>
+              Question <strong className="text-ink">{Math.max(asked, 1)}</strong> of {config.questionCount}
+            </span>
+            {lastInterviewer?.kind === 'followup' && <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">follow-up</span>}
           </span>
-          <div className="flex items-center gap-3">
-            <button onClick={() => { setVoiceOn((v) => !v); stopSpeaking(); }} className="rounded-lg border border-line bg-card px-3 py-1.5" aria-pressed={voiceOn}>
-              {voiceOn ? '🔊 Voice on' : '🔇 Voice off'}
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => { setVoiceOn((v) => !v); stopSpeaking(); }}
+              className="rounded-lg border border-line bg-card px-3 py-1.5"
+              aria-pressed={voiceOn}
+              aria-label={voiceOn ? 'Voice on. Turn off reading questions aloud' : 'Voice off. Turn on reading questions aloud'}
+            >
+              <span aria-hidden>{voiceOn ? '🔊' : '🔇'}</span>
+              <span className="ml-1 hidden sm:inline">{voiceOn ? 'Voice on' : 'Voice off'}</span>
             </button>
-            <button onClick={() => { dictation.stop(); stopSpeaking(); onFinish(turns); }} className="rounded-lg border border-line bg-card px-3 py-1.5 hover:text-ink" disabled={turns.length < 2}>
-              End & get report
+            <button onClick={() => { dictation.stop(); stopSpeaking(); onFinish(turns); }} className="rounded-lg border border-line bg-card px-3 py-1.5 hover:text-ink disabled:opacity-40" disabled={turns.length < 2}>
+              End <span className="hidden sm:inline">&amp; get report</span>
             </button>
           </div>
         </div>
+
+        {demo && (
+          <p className="mb-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
+            <strong>Demo mode.</strong> The AI isn’t reachable right now, so questions come from a built-in bank and follow-ups are rule-based.
+          </p>
+        )}
 
         <ol className="space-y-4" aria-live="polite">
           {turns.map((t, i) => (
@@ -209,7 +223,7 @@ export default function Interview({ config, demo, setDemo, onFinish }: Props) {
                 <button
                   onClick={() => (dictation.listening ? dictation.stop() : (stopSpeaking(), dictation.start()))}
                   disabled={!waitingForAnswer}
-                  className={`flex items-center gap-2 rounded-xl px-5 py-3 font-semibold transition disabled:opacity-40 ${dictation.listening ? 'live-pulse bg-live text-white' : 'border border-line bg-paper hover:border-ink'}`}
+                  className={`flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold transition disabled:opacity-40 sm:w-auto ${dictation.listening ? 'live-pulse bg-live text-white' : 'border border-line bg-paper hover:border-ink'}`}
                 >
                   <span aria-hidden>{dictation.listening ? '■' : '🎙'}</span>
                   {dictation.listening ? 'Stop' : 'Answer out loud'}
@@ -246,11 +260,6 @@ export default function Interview({ config, demo, setDemo, onFinish }: Props) {
             <li>Name the trade-off you accepted.</li>
           </ol>
         </div>
-        {demo && (
-          <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-900">
-            <strong>Demo mode.</strong> The AI service isn’t reachable, so questions come from a built-in bank and follow-ups are rule-based.
-          </div>
-        )}
       </aside>
     </div>
   );

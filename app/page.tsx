@@ -21,7 +21,7 @@ export default function Home() {
           </button>
           {stage.name === 'setup' && (
             <>
-              <h1 className="mt-3 max-w-2xl font-display text-4xl leading-tight sm:text-5xl">Practise frontend interviews out loud, with real follow-ups.</h1>
+              <h1 className="mt-3 max-w-2xl font-display text-4xl leading-tight [text-wrap:balance] sm:text-5xl">Practise frontend interviews out loud, with real <span className="whitespace-nowrap">follow-ups</span>.</h1>
               <p className="mt-4 max-w-2xl text-lg text-muted">
                 It asks one question at a time, digs into vague answers like a senior panel would, then scores your clarity, depth and evidence.
               </p>
@@ -45,7 +45,15 @@ export default function Home() {
       {stage.name === 'report' && <Report config={stage.config} turns={stage.turns} demo={demo} onRestart={() => setStage({ name: 'setup' })} />}
 
       <footer className="mt-16 border-t border-line pt-6 text-sm text-muted">
-        Built by <a className="underline hover:text-ink" href="https://meghbuch.in">Megh Buch</a> with Next.js 16, the Vercel AI SDK and the Web Speech API. A practice tool, for rehearsing before interviews, not for use during them.
+        <p>
+          Built by <a className="underline hover:text-ink" href="https://www.meghbuch.in">Megh Buch</a> with Next.js 16, the Vercel AI SDK and the Web Speech API.
+          A practice tool for rehearsing before interviews, not for use during them.
+        </p>
+        <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+          <a className="underline hover:text-ink" href="https://www.meghbuch.in/blog/ai-mock-interviewer/">How it works</a>
+          <a className="underline hover:text-ink" href="https://github.com/megh248/ai-mock-interviewer">Source on GitHub</a>
+          <a className="underline hover:text-ink" href="https://react-compiler-lab.vercel.app/">React Compiler Lab</a>
+        </p>
       </footer>
     </main>
   );
